@@ -1,5 +1,5 @@
 import Link from "next/link";
-import MdxPre from "@/components/docs/MdxPre";
+import Code from "@/components/docs/Code";
 import Note from "@/components/ui/Note";
 
 export const metadata = {
@@ -11,15 +11,6 @@ export const metadata = {
 const REPO = "https://github.com/SEMEC-PVH/SEMEC_design_system";
 const README_MODELOS = `${REPO}/tree/main/packages/css/templates#readme`;
 
-/** Bloco de código com botão de copiar. Linhas longas rolam: o bloco recebe foco. */
-function Code({ children }) {
-  const longo = children.split("\n").some((l) => l.length > 28);
-  return (
-    <MdxPre tabIndex={longo ? 0 : undefined}>
-      <code>{children}</code>
-    </MdxPre>
-  );
-}
 
 /** Tabela larga: região rolável nomeada e focável (WCAG 2.1.1). */
 function Tabela({ label, children }) {
