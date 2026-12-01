@@ -391,6 +391,10 @@ a {
   border-right: 1px solid var(--border);
   background: var(--surface);
 }
+[data-theme="dark"] .sidebar,
+[data-theme="dark"] .sidebar-footer {
+  background: #111;
+}
 .sidebar-scroll {
   flex: 1;
   overflow-y: auto;
@@ -1130,6 +1134,7 @@ h3 {
   margin: 1rem 0;
 }
 [data-theme="dark"] .note-callout {
+  background: #004f95;
   border-color: var(--pv-blue-800);
 }
 .note-callout__icon {
@@ -1252,6 +1257,17 @@ pre code {
 }
 
 /* Excluir codeblocks do Shiki e proto-codeblock dos estilos globais de <pre> */
+[data-theme="dark"] .mdx-pre-wrap pre,
+[data-theme="dark"] pre.shiki,
+[data-theme="dark"] .proto-codeblock-content,
+[data-theme="dark"] .terminal-window,
+[data-theme="dark"] .terminal-body {
+  background-color: #1e1f20 !important;
+  color: #e6edf3;
+}
+[data-theme="dark"] pre span[style*="--shiki-dark"] {
+  color: var(--shiki-dark) !important;
+}
 .proto-codeblock pre,
 pre.shiki,
 pre[data-rehype-pretty-code-figure] {
@@ -1698,7 +1714,7 @@ li {
   border: 1px solid var(--border);
   border-radius: 0.5rem;
   overflow: hidden;
-  background: var(--color-gray-900);
+  background: #1e1f20;
   margin: 0.75rem 0;
   transition: border-color 0.15s ease;
 }
@@ -1709,6 +1725,9 @@ li {
   gap: 0.75rem;
   padding: 0.45rem 0.75rem;
   background: var(--color-gray-800);
+}
+[data-theme="dark"] .proto-codeblock-head {
+  background: #000;
 }
 .proto-codeblock-toggle {
   display: inline-flex;
@@ -1813,7 +1832,7 @@ li {
   white-space: pre;
 }
 .proto-codeblock pre.shiki {
-  background: var(--color-gray-900) !important;
+  background: #1e1f20 !important;
 }
 .proto-codeblock pre.shiki code {
   color: inherit;

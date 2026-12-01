@@ -1,5 +1,5 @@
 import Link from "next/link";
-import MdxPre from "@/components/docs/MdxPre";
+import Code from "@/components/docs/Code";
 import Note from "@/components/ui/Note";
 
 export const metadata = {
@@ -21,15 +21,6 @@ const SRI_CSS = "sha384-fidW0owPdsWVRx89cAJc3pdox6KepexJueUrreuoNW1MNXGhmRfddyuP
 const CDN_FONTS = `https://cdn.jsdelivr.net/npm/@semec/ds-tokens@${VERSAO_TOKENS}/dist/fonts.css`;
 const CDN_CSS = `https://cdn.jsdelivr.net/npm/@semec/ds-css@${VERSAO_CSS}/dist/semec-ds.css`;
 
-/** Bloco de código com botão de copiar. Linhas longas rolam: o bloco recebe foco. */
-function Code({ children }) {
-  const longo = children.split("\n").some((l) => l.length > 28);
-  return (
-    <MdxPre tabIndex={longo ? 0 : undefined}>
-      <code>{children}</code>
-    </MdxPre>
-  );
-}
 
 /** Tabela larga: região rolável nomeada e focável (WCAG 2.1.1). */
 function Tabela({ label, children }) {
